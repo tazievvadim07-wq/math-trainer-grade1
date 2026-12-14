@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Математика для 1 класса</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 450px;
+        }
+        .tabs {
+            margin-bottom: 30px;
+        }
+        .tabs a {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            margin: 0 5px;
+            color: #555;
+            background: #e0e0e0;
+        }
+        .tabs a.active {
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        .score {
+            font-size: 20px;
+            color: #ff9800;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .task {
+            font-size: 56px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+            letter-spacing: 3px;
+        }
+        input[type="number"] {
+            font-size: 36px;
+            width: 120px;
+            text-align: center;
+            padding: 10px;
+            border: 3px solid #2196F3;
+            border-radius: 15px;
+            outline: none;
+        }
+        button {
+            font-size: 24px;
+            padding: 12px 30px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #1976D2;
+        }
+        .message {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 15px;
+        }
+        .success { background: #dff0d8; color: #3c763d; }
+        .error { background: #f2dede; color: #a94442; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="tabs">
+        <a href="?mode=expressions" class="{% if mode == 'expressions' %}active{% endif %}">Примеры</a>
+        <a href="?mode=equations" class="{% if mode == 'equations' %}active{% endif %}">Уравнения</a>
+    </div>
+
+    <div class="score">⭐ Решено верно: {{ score }}</div>
+
+    <div class="task">{{ task }}</div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="{{ mode }}">
+        <div>
+            <label style="font-size: 24px;">{% if mode == 'equations' %}x = {% else %}Ответ: {% endif %}</label>
+            <input type="number" name="answer" required autofocus autocomplete="off">
+        </div>
+        <button type="submit">Проверить</button>
+    </form>
+
+    {% if message %}
+        <div class="message {% if is_correct %}success{% else %}error{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
